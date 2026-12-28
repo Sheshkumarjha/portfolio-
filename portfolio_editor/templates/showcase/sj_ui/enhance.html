@@ -1,0 +1,38 @@
+<script>
+(() => {
+  document.querySelectorAll(".skills dt").forEach(title => { if (/currently learning|learning now/i.test(title.textContent)) title.parentElement.classList.add("learning"); });
+  const links = Array.from(document.querySelectorAll('#navigation a'));
+  const sections = links.map(link => document.querySelector(link.hash));
+  const mark = () => {
+    let active = -1;
+    if (window.scrollY > 100) sections.forEach((section,i) => {
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
+      if (rect.top < innerHeight * .4 && rect.bottom > 110) {
+        if (active < 0 || links[i].hash === location.hash) active = i;
+      }
+    });
+    links.forEach((link,i) => {
+      if (i === active) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  mark();
+  window.addEventListener("hashchange",mark);
+  window.addEventListener("resize",mark);
+  document.addEventListener('scroll', mark, {passive:true});
+  document.querySelectorAll('.project .read').forEach(btn => {
+    const item = btn.closest('.project');
+    item.addEventListener('click', ev => {
+      if (!ev.target.closest('button,a') && !window.getSelection().toString()) btn.click();
+    });
+  });
+  const button = document.querySelector('#theme');
+  const nameMode = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  };
+  button.addEventListener('click', nameMode);
+  nameMode();
+})();
+</script>

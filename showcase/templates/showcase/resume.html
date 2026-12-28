@@ -1,0 +1,26 @@
+  <dialog id="resume" aria-labelledby="cv-title">
+    <div class="bar">
+      <button class="btn primary" id="print" type="button">Print / Save as PDF</button>
+      <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="details">
+      <h2 id="cv-title">Shesh Kumar Jha</h2>
+      <strong>Python Backend Developer · Gurugram, India</strong>
+      <p class="contact-line"><a href="mailto:kumarjhashesh@gmail.com">kumarjhashesh@gmail.com</a> · <a href="https://www.linkedin.com/in/sheshkumarjha">linkedin.com/in/sheshkumarjha</a> · <a href="https://github.com/Sheshkumarjha">github.com/Sheshkumarjha</a></p>
+      <h3>Technical skills</h3>
+      <p>Python, SQL, Django, Django REST Framework, FastAPI, Flask, OpenAPI, JWT, PostgreSQL, MySQL, SQL Server, Playwright, Selenium, Scrapy, Docker, Linux, Git</p>
+      <h3>Professional experience</h3>
+      <h4>Python Backend Developer · Ahom Technology Pvt. Ltd.</h4>
+      <p>Jul 2025 – Present</p>
+      <p>I develop REST APIs, implement authentication, and deploy Python services with Docker. I helped migrate crawlers to Playwright, verified records in staging and production, and diagnosed extraction failures using logs and saved HTML.</p>
+      <h4>Python Developer Trainee · Ahom Technology Pvt. Ltd.</h4>
+      <p>Sep 2024 – Jun 2025</p>
+      <p>I built Django REST Framework endpoints, integrated third-party APIs, and contributed to database schemas and SQL queries.</p>
+      {% if projects %}
+      <h3>Selected projects</h3>
+      {% for project in projects|slice:":3" %}<h4>{{ project.title }}</h4><p>{{ project.summary }}</p>{% endfor %}
+      {% endif %}
+      <h3>Education</h3>
+      <p><strong>Master of Computer Applications</strong> · Galgotias University · Aug 2021 – Aug 2023 · CGPA 8.51/10</p>
+    </div>
+  </dialog>

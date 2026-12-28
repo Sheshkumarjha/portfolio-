@@ -1,0 +1,49 @@
+{% load portfolio_content %}
+{% owner_content as owner %}
+{% with person=owner.person %}
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>{{ person.contact_heading }}</h2>
+        <p>{{ person.invitation|linebreaksbr }}</p>
+        <a class="email" href="mailto:{{ person.email }}">{{ person.email }}</a>
+        <div class="links flex">
+          {% if person.github %}<a class="flex" href="{{ person.github }}"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>{% endif %}
+          {% if person.linkedin %}<a class="flex" href="{{ person.linkedin }}"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>{% endif %}
+        </div>
+        {% if has_resume and not offline %}
+        <div class="flex" style="gap:12px;margin-top:20px;flex-wrap:wrap">
+          <a href="{% url 'resume' %}?view=1" target="_blank" rel="noopener" class="btn primary">View Resume</a>
+          <a href="{% url 'resume' %}" class="btn primary" download>Download Resume</a>
+        </div>
+        {% endif %}
+      </div>
+      <form class="contact-form" id="message" method="post" {% if offline %}data-preview="true" action="mailto:{{ person.email }}" enctype="text/plain"{% else %}action="{% url 'contact' %}#contact"{% endif %}>
+        {% if not offline %}{% csrf_token %}{{ form.website }}{% endif %}
+        {% if received %}<p class="success" role="status">Thanks, I’ve received your message.</p>{% endif %}
+        {% if form.errors %}<div role="alert">Please check the form. {{ form.non_field_errors }}{{ form.website.errors }}</div>{% endif %}
+        <div class="dual">
+          <div><label for="{{ form.name.id_for_label }}">Name</label>{{ form.name }}{{ form.name.errors }}</div>
+          <div><label for="{{ form.email.id_for_label }}">Email</label>{{ form.email }}{{ form.email.errors }}</div>
+        </div>
+        <div><label for="{{ form.message.id_for_label }}">Message</label>{{ form.message }}{{ form.message.errors }}</div>
+        {% if offline %}
+          <p class="privacy">Offline preview. Your email app will open a draft for you to review and send.</p>
+          <button class="btn primary" type="submit">Open email draft</button>
+        {% else %}
+          <p class="privacy">I’ll use your details to reply to this enquiry. A copy is saved in my private inbox.</p>
+          <button class="btn primary" type="submit">Send message</button>
+        {% endif %}
+      </form>
+    </div>
+    <div class="bottom flex between"><span>© {{ person.name }}</span>
+      {% if offline and has_resume %}
+        <button type="button" hidden id="resume-edit" data-open="resume-upload">Upload résumé</button>
+      {% elif not offline and request.user.is_staff and perms.showcase.add_resume %}
+        <a href="{% url 'admin:showcase_resume_add' %}">Upload résumé</a>
+      {% endif %}
+      <a href="#top">Back to top</a></div>
+  </div>
+</footer>
+{% endwith %}

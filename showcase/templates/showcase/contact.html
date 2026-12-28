@@ -1,0 +1,108 @@
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Get in touch.</h2>
+        <p>
+          Have a Python role or a backend project in mind? Tell me a little
+          about it.
+        </p>
+        <a class="email" href="mailto:kumarjhashesh@gmail.com"
+          >kumarjhashesh@gmail.com</a
+        >
+        <div class="links flex">
+          <a class="flex" href="https://github.com/Sheshkumarjha"
+            ><svg aria-hidden="true"><use href="#github" /></svg>GitHub</a
+          >
+          <a class="flex" href="https://www.linkedin.com/in/sheshkumarjha"
+            ><svg aria-hidden="true"><use href="#linkedin" /></svg>LinkedIn</a
+          >
+        </div>
+      </div>
+      <!-- prettier-ignore -->
+      <form
+  class="contact-form"
+  id="message"
+  method="post"
+  {% if offline %}
+    data-preview="true"
+    action="mailto:kumarjhashesh@gmail.com"
+    enctype="text/plain"
+  {% else %}
+    action="{% url 'contact' %}#contact"
+  {% endif %}
+>
+
+  {% if not offline %}
+    {% csrf_token %}
+    {{ form.website }}
+  {% endif %}
+
+  {% if received %}
+    <p class="success" role="status">
+      Thanks, I’ve received your message.
+    </p>
+  {% endif %}
+
+  {% if form.errors %}
+    <div role="alert">
+      Please check the form.
+      {{ form.non_field_errors }}
+      {{ form.website.errors }}
+    </div>
+  {% endif %}
+
+  <div class="dual">
+    <div>
+      <label for="{{ form.name.id_for_label }}">
+        Name
+      </label>
+      {{ form.name }}
+      {{ form.name.errors }}
+    </div>
+
+    <div>
+      <label for="{{ form.email.id_for_label }}">
+        Email
+      </label>
+      {{ form.email }}
+      {{ form.email.errors }}
+    </div>
+  </div>
+
+  <div>
+    <label for="{{ form.message.id_for_label }}">
+      Message
+    </label>
+    {{ form.message }}
+    {{ form.message.errors }}
+  </div>
+
+  {% if offline %}
+    <p class="privacy">
+      Offline preview. Your email app will open a draft
+      for you to review and send.
+    </p>
+
+    <button class="btn primary" type="submit">
+      Open email draft
+    </button>
+
+  {% else %}
+    <p class="privacy">
+      I’ll use your details to reply to this enquiry.
+      A copy is saved in my private inbox.
+    </p>
+
+    <button class="btn primary" type="submit">
+      Send message
+    </button>
+  {% endif %}
+
+</form>
+    </div>
+    <div class="bottom flex between">
+      <span>© Shesh Kumar Jha</span><a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>

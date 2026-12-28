@@ -1,0 +1,28 @@
+<dialog id="resume" aria-labelledby="cv-title">
+  <div class="bar">
+    <button class="btn primary" id="print" type="button">Print / Save as PDF</button>
+    {% include "showcase/close.html" %}
+  </div>
+  <div class="details">
+    <h2 id="cv-title">{{ person.name }}</h2>
+    <strong>{{ person.title }} {{ person.accent }} · {{ person.location }}</strong>
+    <p class="contact-line">
+      <a href="mailto:{{ person.email }}">{{ person.email }}</a>
+      {% if person.linkedin %} · <a href="{{ person.linkedin }}">LinkedIn</a>{% endif %}
+      {% if person.github %} · <a href="{{ person.github }}">GitHub</a>{% endif %}
+    </p>
+    {% if content.groups %}<h3>{{ person.skills_label }}</h3>{% endif %}
+    {% for group in content.groups %}<p><strong>{{ group.title }}</strong> · {{ group.skills }}</p>{% endfor %}
+    {% if content.jobs %}<h3>{{ person.experience_label }}</h3>{% endif %}
+    {% for job in content.jobs %}
+      <h4>{{ job.title }} · {{ job.organization }}</h4>
+      <p>{{ job.dates }}</p><p>{{ job.description|linebreaksbr }}</p>
+    {% endfor %}
+    {% if projects %}<h3>{{ person.projects_label }}</h3>{% endif %}
+    {% for project in projects|slice:":3" %}<h4>{{ project.title }}</h4><p>{{ project.summary }}</p>{% endfor %}
+    {% if content.schools %}<h3>{{ person.education_label }}</h3>{% endif %}
+    {% for item in content.schools %}
+      <p><strong>{{ item.title }}</strong> · {{ item.institution }}{% if item.dates %} · {{ item.dates }}{% endif %}{% if item.details %} · {{ item.details }}{% endif %}</p>
+    {% endfor %}
+  </div>
+</dialog>

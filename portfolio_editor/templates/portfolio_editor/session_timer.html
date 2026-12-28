@@ -1,0 +1,39 @@
+{% if request.editor_remaining_ms %}
+<span id="edit-clock" data-left="{{ request.editor_remaining_ms|stringformat:'d' }}"
+      data-exit="{% if in_admin %}{% url 'admin:login' %}{% else %}{% url 'home' %}{% endif %}"
+      style="display:inline-flex;align-items:center;gap:.38em;font-variant-numeric:tabular-nums;white-space:nowrap">
+  <span data-label>Sign out in</span><strong role="timer" aria-live="off">—</strong>
+</span>
+<script>
+(function () {
+  const clock = document.getElementById('edit-clock');
+  const time = clock.querySelector('strong');
+  const label = clock.querySelector('[data-label]');
+  const duration = Number(clock.dataset.left);
+  const started = performance.now();
+  const wallTime = Date.now();
+  let job;
+  function updateClock() {
+    clearTimeout(job);
+    const elapsed = Math.max(performance.now() - started, Date.now() - wallTime);
+    const left = duration - elapsed;
+    if (left <= 0) {
+      time.textContent = '00:00';
+      window.location.replace(clock.dataset.exit);
+      return;
+    }
+    const seconds = Math.ceil(left / 1000);
+    time.textContent = String(Math.floor(seconds/60)).padStart(2, '0') + ':' + String(seconds%60).padStart(2, '0');
+    if (seconds <= 120) {
+      label.textContent = 'Save now · sign out in';
+      clock.style.fontWeight = 'bold';
+    }
+    job = setTimeout(updateClock, Math.min(1000, left));
+  }
+  updateClock();
+  document.addEventListener('visibilitychange', updateClock);
+  window.addEventListener('pageshow', updateClock);
+  window.addEventListener('focus', updateClock);
+})();
+</script>
+{% endif %}

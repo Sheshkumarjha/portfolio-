@@ -1,0 +1,25 @@
+{% for project in projects %}
+<dialog id="project-{{ project.pk }}" aria-labelledby="project-title-{{ project.pk }}">
+  <div class="bar">Project details{% include "showcase/close.html" %}</div>
+  <div class="details">
+    <h2 id="project-title-{{ project.pk }}">{{ project.title }}</h2>
+    <div class="tech">{{ project.technologies|join:" · " }}</div>
+    {% if project.challenge %}<h3>The challenge</h3>{{ project.challenge|linebreaks }}{% endif %}
+    {% if project.solution %}<h3>What I built</h3>{{ project.solution|linebreaks }}{% else %}<p>{{ project.summary }}</p>{% endif %}
+    {% if project.example %}<div class="example"><h3>Example</h3>{{ project.example|linebreaks }}</div>{% endif %}
+    {% if project.source_url %}<a class="read" href="{{ project.source_url }}">Source code</a>{% endif %}
+    {% if project.demo_url %}<a class="read" href="{{ project.demo_url }}">Open project</a>{% endif %}
+  </div>
+</dialog>
+{% endfor %}
+{% for post in articles %}
+<dialog id="post-{{ post.pk }}" aria-labelledby="post-title-{{ post.pk }}">
+  <div class="bar">{{ post.topic }}{% include "showcase/close.html" %}</div>
+  <article class="details">
+    <h2 id="post-title-{{ post.pk }}">{{ post.title }}</h2>
+    {{ post.body|linebreaks }}
+    {% if post.snippet %}<pre class="sample" tabindex="0"><code>{{ post.snippet }}</code></pre>{% endif %}
+    {% if post.takeaway %}<div class="example"><h3>What to check</h3>{{ post.takeaway|linebreaks }}</div>{% endif %}
+  </article>
+</dialog>
+{% endfor %}

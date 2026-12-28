@@ -1,0 +1,80 @@
+<svg viewBox="0 0 360 188" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="panel-{{ project.pk }}" x1="0" x2=".84" y1="0" y2="1">
+      <stop stop-color="currentColor" stop-opacity=".43"/><stop offset="1" stop-color="currentColor" stop-opacity=".065"/>
+    </linearGradient>
+    <radialGradient id="spot-{{ project.pk }}">
+      <stop stop-color="currentColor" stop-opacity=".43"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shine-{{ project.pk }}" x2=".85" y2=".95">
+      <stop stop-color="#fff"/><stop offset=".45" stop-color="currentColor"/><stop offset=".8" stop-color="currentColor" stop-opacity=".6"/><stop offset="1" stop-color="currentColor"/>
+    </linearGradient>
+    <pattern id="dots-{{ project.pk }}" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r=".72" fill="currentColor" opacity=".23"/>
+    </pattern>
+  </defs>
+  <path fill="url(#dots-{{ project.pk }})" d="M0 0h360v188H0z"/>
+  <ellipse cx="180" cy="96" rx="146" ry="112" fill="url(#spot-{{ project.pk }})" opacity=".54"/>
+  {% if project.illustration == "crawling" %}
+    <g stroke="currentColor" stroke-width="1.25" stroke-opacity=".6">
+      <path d="M174 66 91 36 52 98l48 52 71-16M182 75l81-40 44 60-48 55-68-20M84 43l16 107m-48-52 88 4m123-67-4 115m48-55-83 1" stroke-dasharray="4 4"/>
+      <ellipse cx="180" cy="94" rx="72" ry="72" stroke-opacity=".23"/>
+    </g>
+    <g stroke="url(#shine-{{ project.pk }})" stroke-width="1.7">
+      <circle cx="180" cy="94" r="55" fill="#102743"/>
+      <circle cx="180" cy="94" r="55" fill="url(#panel-{{ project.pk }})"/>
+      <g transform="rotate(-19 180 94)">
+        <ellipse cx="180" cy="94" rx="29" ry="55"/>
+        <path d="M125 94h110M180 39v110M134 64q44 15 92 0m-92 60q44-14 92 0"/>
+      </g>
+    </g>
+    <g fill="#153252" stroke="currentColor" stroke-width="1.6">
+      <circle cx="92" cy="36" r="6"/><circle cx="100" cy="150" r="5"/><circle cx="307" cy="95" r="8"/><circle cx="259" cy="150" r="5"/>
+      <rect x="32" y="84" width="43" height="29" rx="6"/><rect x="245" y="21" width="38" height="28" rx="6"/>
+      <path d="m47 93-5 5 5 5m12-10 5 5-5 5m-3-13-6 16m202-77h24m-22 6h13m-13 6h8"/>
+    </g>
+    <g transform="translate(196 114)">
+      <rect x="-1" y="-2" width="63" height="38" rx="8" fill="#142a47" stroke="url(#shine-{{ project.pk }})" stroke-width="1.4"/>
+      <path d="m10 9 8 8-8 8m13 0h12" stroke="white" stroke-width="2.7"/>
+      <g fill="currentColor"><circle cx="48" cy="10" r="2.3"/><circle cx="54" cy="10" r="2.3" opacity=".44"/></g>
+    </g>
+  {% elif project.illustration == "search" %}
+    <g stroke="currentColor" opacity=".3"><path d="M0 72h62l22-22h58M0 112h71l25 25h62M360 51h-65l-22 22h-59M360 129h-50l-18-18h-48" stroke-dasharray="2 4"/><circle cx="62" cy="72" r="4"/><circle cx="295" cy="51" r="4"/><circle cx="310" cy="129" r="4"/><circle cx="71" cy="112" r="4"/></g>
+    <g stroke="url(#shine-{{ project.pk }})" stroke-width="1.35" fill="#271c55">
+      <rect x="113" y="43" width="87" height="108" rx="8" transform="rotate(-16 156 97)" opacity=".65"/>
+      <rect x="163" y="40" width="87" height="111" rx="8" transform="rotate(14 204 98)" opacity=".65"/>
+      <rect x="128" y="28" width="99" height="127" rx="9"/>
+      <rect x="128" y="28" width="99" height="127" rx="9" fill="url(#panel-{{ project.pk }})"/>
+    </g>
+    <g fill="currentColor"><circle cx="156" cy="57" r="8.5"/><path d="M142 77a14 13 0 0 1 28 0z"/></g>
+    <g stroke="currentColor" stroke-width="3.7"><path d="M180 55h30M180 65h22M145 92h47m-47 12h39m-39 12h31m-31 12h26" opacity=".8"/></g>
+    <g transform="translate(219 111)">
+      <path d="M22 22l27 27" stroke="#211850" stroke-width="13"/><path d="M22 22l27 27" stroke="currentColor" stroke-width="9"/>
+      <circle r="34" stroke="#261a54" stroke-width="10" fill="#3e2a73"/>
+      <circle r="34" stroke="#dbcaff" stroke-width="4.4" fill="url(#panel-{{ project.pk }})"/>
+      <path d="M-22-8q6-15 22-15" stroke="white" opacity=".6" stroke-width="2"/>
+      <path d="m-13 0 9 9L13-9" stroke="white" stroke-width="4"/>
+    </g>
+  {% elif project.illustration == "carbon" %}
+    <g stroke="currentColor" opacity=".3"><circle cx="215" cy="92" r="72"/><circle cx="215" cy="92" r="92" stroke-dasharray="2 6"/><path d="M3 153h354M3 129h354M3 105h354M3 81h354M3 57h354" opacity=".42"/></g>
+    <g transform="translate(67 49)" stroke="url(#shine-{{ project.pk }})" stroke-width="1.35">
+      <rect width="199" height="104" rx="10" fill="#0a352f"/>
+      <rect width="199" height="104" rx="10" fill="url(#panel-{{ project.pk }})"/>
+      <g fill="currentColor" stroke="none"><circle cx="13" cy="12" r="2.5"/><circle cx="21" cy="12" r="2.5" opacity=".6"/><circle cx="29" cy="12" r="2.5" opacity=".4"/></g>
+      <path d="M0 24h199" opacity=".4"/>
+      <path d="M20 91V76h10v15m12 0V59h10v32m12 0V65h10v26m12 0V51h10v40m12 0V43h10v48" stroke="none" fill="currentColor" opacity=".45"/>
+      <path d="m15 68 31-22 22 8 41-21" stroke="white" stroke-width="2.25"/>
+    </g>
+    <g stroke="url(#shine-{{ project.pk }})" stroke-width="1.7">
+      <path d="M209 109C192 42 266 56 291 24c2 44-7 117-82 85Z" fill="#09513f"/>
+      <path d="M209 109C192 42 266 56 291 24c2 44-7 117-82 85Z" fill="url(#panel-{{ project.pk }})"/>
+      <path d="M196 134c14-39 62-54 83-90M220 99l3-24m13 10 29 1m-15-13 1-14" stroke="#b4ffe2" stroke-width="2.4"/>
+    </g>
+  {% else %}
+    <g stroke="currentColor" stroke-width="2"><path d="M216 94h38v-53h46m-46 53h46m-46 0v53h46M97 94H44" stroke-dasharray="4 5"/>
+      <rect x="95" y="46" width="126" height="96" rx="14" fill="url(#panel-{{ project.pk }})"/>
+      <path d="m139 79-15 15 15 15m38-30 15 15-15 15m-13-36-12 42" stroke="white" stroke-width="3"/>
+      <circle cx="300" cy="41" r="7"/><circle cx="300" cy="94" r="7"/><circle cx="300" cy="147" r="7"/><circle cx="44" cy="94" r="7"/>
+    </g>
+  {% endif %}
+</svg>

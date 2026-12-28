@@ -1,0 +1,36 @@
+{% if content.jobs or content.schools or content.groups %}
+<div class="wrap split">
+  {% if content.jobs or content.schools %}
+  <section id="experience" aria-labelledby="{% if content.jobs %}exp-title{% else %}education-title{% endif %}">
+    {% if content.jobs %}<h2 class="section-title" id="exp-title">{{ person.experience_label }}<span>.</span></h2>{% endif %}
+    {% for job in content.jobs %}
+      <div class="entry">
+        <h3>{{ job.title }}</h3>
+        <div class="meta">{{ job.organization }} · {{ job.dates }}</div>
+        <p>{{ job.description|linebreaksbr }}</p>
+      </div>
+    {% endfor %}
+    {% if content.schools %}
+      <h2 class="section-title" id="education-title"{% if content.jobs %} style="margin-top:2.5rem"{% endif %}>{{ person.education_label }}<span>.</span></h2>
+      {% for item in content.schools %}
+      <div class="entry">
+        <h3>{{ item.title }}</h3>
+        <div class="meta">{{ item.institution }}{% if item.dates %} · {{ item.dates }}{% endif %}</div>
+        <p>{{ item.details|linebreaksbr }}</p>
+      </div>
+      {% endfor %}
+    {% endif %}
+  </section>
+  {% endif %}
+  {% if content.groups %}
+  <section id="skills" aria-labelledby="skills-title">
+    <h2 class="section-title" id="skills-title">{{ person.skills_label }}<span>.</span></h2>
+    <dl class="skills">
+      {% for item in content.groups %}
+      <div><dt>{{ item.title }}</dt><dd>{{ item.skills|linebreaksbr }}</dd></div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+</div>
+{% endif %}

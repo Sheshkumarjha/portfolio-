@@ -1,0 +1,279 @@
+{% load static portfolio_content %}
+{% owner_content as content %}
+{% with person=content.person %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="{{ person.name }} · {{ person.description }}"
+    />
+    <title>{{ person.name }} · {{ person.title }} {{ person.accent }}</title>
+
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("sj-theme") === "light" ? "light" : "dark";
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+    <meta name="color-scheme" content="dark light">
+    <style>
+      {% include 'showcase/sj_ui/type.html' %}
+      {% include 'showcase/sj_ui/theme.html' %}
+    </style>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol id="code" viewBox="0 0 24 24">
+        <path d="m6 6-5 6 5 6m12-12 5 6-5 6M14.5 3l-5 18" />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4.5" width="20" height="15" rx="2.6" />
+        <path d="m3 6 9 7 9-7" />
+      </symbol>
+      <symbol id="doc" viewBox="0 0 24 24">
+        <path
+          d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v7h7M8 13h8m-8 4h6"
+        />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          d="M12 .8a11.48 11.48 0 0 0-3.62 22.37c.58.11.79-.25.79-.56v-2.07c-3.22.69-3.9-1.36-3.9-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.71.08-.7.08-.7 1.16.09 1.78 1.2 1.78 1.2 1.03 1.78 2.72 1.27 3.39.98.1-.75.4-1.27.74-1.55-2.56-.3-5.25-1.29-5.25-5.72 0-1.26.45-2.3 1.2-3.1-.12-.29-.52-1.47.12-3.05 0 0 .97-.31 3.17 1.18a11.12 11.12 0 0 1 5.8 0c2.21-1.5 3.17-1.18 3.17-1.18.64 1.58.24 2.76.12 3.05.75.8 1.2 1.84 1.2 3.1 0 4.44-2.7 5.42-5.27 5.71.42.36.79 1.07.79 2.15v3.06c0 .31.21.68.8.56A11.48 11.48 0 0 0 12 .8Z"
+        />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <path
+          fill-rule="evenodd"
+          d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm3.56 3.03a1.92 1.92 0 1 0 0 3.84 1.92 1.92 0 1 0 0-3.84ZM4.9 9.36v10.3h3.31V9.36Zm5.47 0v10.3h3.32v-5.1c0-1.37.25-2.7 1.95-2.7 1.67 0 1.69 1.57 1.69 2.79v5.01h3.32v-5.64c0-2.77-.6-4.93-3.81-4.93-1.54 0-2.57.84-3 1.62h-.05V9.36Z"
+        />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24">
+        <path d="M5 12h14M12 5v14" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+          <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+      <symbol id="gridicon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+      <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+    </svg>
+    {% include "showcase/owner_bar.html" %}
+    <header class="topbar">
+      <div class="wrap mast">
+        <a href="#top" class="wordmark flex">
+          <svg aria-hidden="true" viewBox="0 0 43 34" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8 3 17l9 9M31 8l9 9-9 9M25 3l-8 28"/></svg>
+          <span>{{ person.brand }}<b>.</b></span>
+        </a>
+        <nav id="navigation" aria-label="Main">
+          <a href="#projects">Projects</a>
+          {% if content.jobs or content.schools %}<a href="#experience">{% if content.jobs %}Experience{% else %}Education{% endif %}</a>{% endif %}
+          {% if content.groups %}<a href="#skills">Skills</a>{% endif %}
+          {% if articles %}<a href="#blog">Blog</a>{% endif %}
+          {% if certificates %}<a href="#certifications">Certifications</a>{% endif %}
+          <a class="compact-link" href="#demo">API demo</a>
+        </nav>
+        <div class="head-tools flex">
+          <button type="button" id="theme" aria-pressed="false" aria-label="Dark mode" title="Toggle dark mode">
+            <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.4 14.3A9 9 0 0 1 9.7 3.6a9 9 0 0 0 10.7 10.7Z"/></svg>
+            <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>
+          </button>
+          <a class="btn nav-cta" href="#contact" aria-label="Contact me"><svg aria-hidden="true" class="icon"><use href="#mail"/></svg><span>Contact me</span></a>
+          <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Navigation menu">
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="intro-title">
+        <div class="wrap hero-inner">
+          <div class="intro">
+            <div class="hello"><strong>{{ person.greeting }} {{ person.name }}</strong></div>
+            <h1 id="intro-title">{{ person.title }}{% if person.accent %} <span>{{ person.accent }}.</span>{% endif %}</h1>
+            <p>{{ person.description|linebreaksbr }}</p>
+            <div class="actions flex">
+              <a class="btn primary" href="#projects"><svg class="icon" aria-hidden="true"><use href="#gridicon"/></svg>View projects</a>
+              {% if has_resume %}
+                {% if offline and resume_uri %}
+                  <button type="button" class="btn outline" id="view-offline"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg>View Resume</button>
+                  <a class="text-dl" id="resume-download" href="{{ resume_uri }}" download="{{ person.name|slugify }}-resume.pdf" title="Download résumé PDF"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download Resume</a>
+                {% else %}
+                  <a class="btn outline" href="{% url 'resume' %}?view=1" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg>View Resume</a>
+                  <a class="text-dl" href="{% url 'resume' %}" download="{{ person.name|slugify }}-resume.pdf" title="Download résumé PDF"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download Resume</a>
+                {% endif %}
+              {% else %}
+                <button type="button" class="btn outline" data-open="resume"><svg class="icon" aria-hidden="true"><use href="#doc"/></svg>Résumé</button>
+              {% endif %}
+            </div>
+            <div class="networks flex">
+              {% if person.github %}<a href="{{ person.github }}" class="social-link" aria-label="GitHub profile" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>{% endif %}
+              {% if person.linkedin %}<a href="{{ person.linkedin }}" class="social-link" aria-label="LinkedIn profile" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>{% endif %}
+              <span class="place flex"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>{{ person.location }}</span>
+            </div>
+          </div>
+          <figure class="scene">
+            {% include "showcase/sj_ui/sky.html" %}
+            <div class="portrait"><img width="1254" height="1254" alt="{{ person.name }}" id="profile-photo" fetchpriority="high"
+              src="{% if person.picture %}{{ person.uri }}{% elif offline %}{{ portrait }}{% else %}{% static 'showcase/headshot.webp' %}{% endif %}"></div>
+            {% include "showcase/sj_ui/orbits.html" %}
+          </figure>
+        </div>
+      </section>
+      <section id="projects" class="block" aria-labelledby="work-title">
+        <div class="wrap">
+          <div class="work-heading flex between">
+            <h2 class="section-title" id="work-title">{{ person.projects_label }}<span>.</span></h2>
+            <a class="demo-cta flex" href="#demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m10 0h8"/></svg>Try API demo</a>
+          </div>
+          <div class="trio">
+            {% for project in projects %}
+            <article class="project {{ project.illustration }}">
+              {% if project.portfolio_photo %}
+                <img loading="lazy" class="custom-art" src="{% cover_url project.portfolio_photo %}" alt="{{ project.title }}">
+              {% else %}
+                <div class="project-visual" aria-hidden="true">{% include "showcase/sj_ui/visuals.html" %}</div>
+              {% endif %}
+              <div class="body">
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.summary }}</p>
+                <div class="tech">{% for item in project.technologies %}<span>{{ item }}</span>{% endfor %}</div>
+                <button class="read" data-open="project-{{ project.pk }}" aria-label="Read about {{ project.title }}">
+                  {% if project.challenge or project.solution %}Read case study{% else %}Project details{% endif %}
+                  <svg class="icon" aria-hidden="true"><use href="#plus"/></svg>
+                </button>
+              </div>
+            </article>
+            {% empty %}<p>New projects are in progress.</p>{% endfor %}
+          </div>
+          {% include "showcase/demo.html" %}
+        </div>
+      </section>
+      {% include "showcase/experience.html" %} {% if articles %}
+      <section id="blog" class="block" aria-labelledby="blog-title">
+        <div class="wrap">
+          <h2 class="section-title" id="blog-title">
+            {{ person.blog_label }}<span>.</span>
+          </h2>
+          {% for post in articles %}
+          <article class="post">
+            <div class="tag">{{ post.topic }}</div>
+            <div>
+              <h3>
+                <button class="post-title" data-open="post-{{ post.pk }}">
+                  {{ post.title }}
+                </button>
+              </h3>
+              <p>{{ post.summary }}</p>
+            </div>
+            <button
+              class="read"
+              data-open="post-{{ post.pk }}"
+              aria-label="Read article about {{ post.topic }}"
+            >
+              Read article
+              <svg class="icon" aria-hidden="true"><use href="#plus" /></svg>
+            </button>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %} 
+      {% load portfolio_content %}
+{% if certificates %}
+<section id="certifications" class="block" aria-labelledby="cert-title">
+  <div class="wrap">
+    <h2 class="section-title" id="cert-title">{{ person.certificate_label }}<span>.</span></h2>
+    <div class="trio">
+      {% for item in certificates %}
+        <article class="award">
+          {% if item.portfolio_photo %}
+          <button class="award-image" data-open="credential-{{ item.pk }}" aria-label="Enlarge {{ item.title }}">
+            <img loading="lazy" src="{% cover_url item.portfolio_photo %}" alt="{{ item.title }} certificate">
+          </button>
+          {% elif item.document %}
+          {% if not offline or item.offline_document %}
+          {% if offline %}{% firstof item.offline_document as src %}{% else %}{% firstof item.document.url as src %}{% endif %}
+            {% if item.is_pdf %}
+            <object class="cert-document" data="{{ src }}" type="application/pdf" aria-label="Certificate PDF for {{ item.title }}" style="display:block;width:100%;height:16rem;border:0">
+              <a class="read" href="{{ src }}" target="_blank" rel="noopener noreferrer">View PDF</a>
+            </object>
+            {% else %}
+            <a class="award-image" href="{{ src }}" target="_blank" rel="noopener noreferrer">
+              <img loading="lazy" src="{{ src }}" alt="Certificate for {{ item.title }}">
+            </a>
+            {% endif %}
+          {% endif %}
+          {% endif %}
+          <div class="cert">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="6.8"/><path d="m7.8 14-2 8L12 19l6.2 3-2-8M9.4 8.3l1.9 2 3.6-3.7"/></svg>
+            <div>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.issuer }}{% if item.issued %} · {{ item.issued|date:"M Y" }}{% endif %}</p>
+              {% if item.document and not offline %}
+              <a class="read" href="{{ item.document.url }}" target="_blank" rel="noopener noreferrer">Open certificate{% if item.is_pdf %} PDF{% endif %}</a>
+              {% endif %}
+              {% if item.credential_url %}<a class="read" href="{{ item.credential_url }}" target="_blank" rel="noopener noreferrer">View credential</a>{% endif %}
+            </div>
+          </div>
+        </article>
+        {% if item.portfolio_photo %}
+          <dialog id="credential-{{ item.pk }}" aria-label="{{ item.title }}" style="width:min(94vw,65rem)">
+            <div class="bar">{{ item.title }}{% include "showcase/close.html" %}</div>
+            <img loading="lazy" src="{% cover_url item.portfolio_photo %}" alt="{{ item.title }}" style="display:block;width:100%;max-height:72vh;object-fit:contain">
+          </dialog>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+      {% include "showcase/extra_sections.html" %}
+    </main>
+    {% include "showcase/contact.html" %} {% include "showcase/dialogs.html" %}
+    {% if not has_resume %}
+      {% include "showcase/resume.html" %}
+    {% endif %}
+    {% if offline %}
+      {{ demo_records|json_script:"offline-projects" }}
+      {% if has_resume and resume_uri %}
+        <dialog id="resume-upload" aria-label="Update résumé">
+          <div class="bar">Update PDF{% include "showcase/close.html" %}</div>
+          <form class="details" id="resume-editor">
+            <label for="resume-file">Résumé PDF (up to 5 MB)</label>
+            <input type="file" id="resume-file" accept=".pdf,application/pdf" required>
+            <button type="submit" class="btn primary">Save updated portfolio</button>
+            <p role="status" id="resume-status"></p>
+          </form>
+        </dialog>
+        <script>
+          document.getElementById('view-offline').addEventListener('click', function () {
+            const uri = document.getElementById('resume-download').getAttribute('href');
+            const raw = atob(uri.split(',')[1]);
+            const bytes = Uint8Array.from(raw, ch => ch.charCodeAt(0));
+            const url = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
+            window.open(url, '_blank', 'noopener,noreferrer');
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+          });
+        </script>
+      {% endif %}
+      <!-- prettier-ignore -->
+      <script>{{ embedded_js|safe }}</script>
+    {% else %}
+      <script src="{% static 'showcase/portfolio.js' %}"></script>
+    {% endif %}
+    {% include "showcase/sj_ui/enhance.html" %}
+  </body>
+</html>
+{% endwith %}

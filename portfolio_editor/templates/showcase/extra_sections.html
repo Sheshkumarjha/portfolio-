@@ -1,0 +1,12 @@
+{% for row in content.extras %}
+<section id="extra-{{ row.pk }}" class="block additional" aria-labelledby="extra-heading-{{ row.pk }}">
+  <div class="wrap">
+    <div>
+      <h2 class="section-title" id="extra-heading-{{ row.pk }}">{{ row.title }}</h2>
+      {{ row.description|linebreaks }}
+      {% if row.link %}<a class="btn primary" href="{{ row.link }}" target="_blank" rel="noopener noreferrer">{{ row.link_text }}</a>{% endif %}
+    </div>
+    {% if row.picture %}<img src="{{ row.uri }}" alt="{{ row.title }}" loading="lazy">{% endif %}
+  </div>
+</section>
+{% endfor %}
