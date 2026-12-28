@@ -1,77 +1,77 @@
 # Shesh Kumar Jha · Python Backend Portfolio
 
-## Windows par start kaise karein
+## How to Start on Windows
 
-1. ZIP ko extract karke **SheshPortfolio** folder kholein. Python 3.12 recommended hai. Pehli baar packages install karne ke liye internet chahiye.
-2. **Start_Windows.bat** par double-click karein. Ya isi folder ke terminal mein `py -3 start.py` chalayein. Agar Python launcher available nahi hai toh `python start.py` use karein.
-3. Pehli baar username, email aur password enter karein. Password type karte waqt characters dikhai nahi denge. Koi default admin password nahi hai.
-4. Terminal khula rakhein. [Portfolio](http://127.0.0.1:8000/) aur [Django Admin](http://127.0.0.1:8000/admin/) apne browser mein open karein. Band karne ke liye Ctrl+C dabayein.
-5. Agli baar bhi wahi launcher use karein. Aapka data local SQLite file mein rahega.
+1. Extract the ZIP file and open the **SheshPortfolio** folder. Python 3.12 is recommended. An internet connection is required to install packages for the first time.
+2. Double-click **Start_Windows.bat**, or run `py -3 start.py` in the terminal from this folder. If the Python launcher is unavailable, use `python start.py`.
+3. On the first run, enter a username, email address, and password. The password characters will not be displayed while typing. No default admin password is created.
+4. Keep the terminal open. Open [Portfolio](http://127.0.0.1:8000/) and [Django Admin](http://127.0.0.1:8000/admin/) in your browser. Press Ctrl+C to stop the server.
+5. Use the same launcher for subsequent starts. Your data will remain in the local SQLite database.
 
-macOS ya Linux par project folder se `python3 start.py` chalayein. Launcher local virtual environment banata hai aur migrations apply karta hai. Public deployment ke liye neeche diye gaye alag steps dekhein.
+On macOS or Linux, run `python3 start.py` from the project folder. The launcher creates a local virtual environment and applies migrations. For public deployment, follow the separate steps below.
 
-## Bina code change kiye content update karein
+## Updating Content Without Code Changes
 
-Admin mein login karke neeche ka section choose karein. Changes dekhne ke liye website refresh karein.
+Log in to the admin panel and choose one of the sections below. Refresh the website to view changes.
 
-| Admin section | Kya karein |
-| --- | --- |
-| Projects | **Add project** mein title, summary, comma-separated skills aur illustration choose karein. Challenge, solution, example, GitHub aur demo link optional hain. **Published** tick karke Save karein. |
-| Blog posts | Topic, title, summary aur body likhein. Blank line se paragraphs alag karein. Code snippet optional hai. **Published** tick karein aur Save karein. |
-| Certifications | Course, issuer, optional date, verification URL aur public certificate PDF ya image upload karein. Published tick karein. |
-| Résumés | **Add résumé** mein ek label aur maximum 5 MB ki password-free PDF dein. Published tick karke save karein. Latest published PDF hero button se download hogi. |
-| Contact messages | Visitor ka message padhein. Reply karne ke baad **Handled** tick karein. Email delivery status bhi yahin milega. |
+| Admin section    | Instructions                                                                                                                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Projects         | Under **Add project**, enter the title, summary, comma-separated skills, and illustration. The challenge, solution, example, GitHub, and demo links are optional. Select **Published** and save. |
+| Blog posts       | Enter the topic, title, summary, and body. Separate paragraphs with a blank line. A code snippet is optional. Select **Published** and save.                                                     |
+| Certifications   | Enter the course, issuer, optional date, verification URL, and upload a public certificate PDF or image. Select **Published**.                                                                   |
+| Résumés          | Under **Add résumé**, enter a label and upload a password-free PDF up to 5 MB. Select **Published** and save. The latest published PDF will be available through the hero button.                |
+| Contact messages | Read visitor messages and select **Handled** after replying. Email delivery status is also displayed in this section.                                                                            |
 
-**Position** mein chhota number pehle aata hai. Draft ke liye Published untick rakhein. Latest PDF ko unpublish karne se pichhli published copy wapas aa jayegi. Sabhi PDFs unpublish karne par website ka built-in printable résumé dikhega. Original application PDF is package mein include nahi ki gayi hai. Apni public PDF se personal details check karke hi upload karein.
+A smaller number in **Position** appears first. Leave **Published** unchecked for drafts. Unpublishing the latest PDF restores the previous published copy. If all PDFs are unpublished, the website displays its built-in printable résumé. The original application PDF is not included in this package. Review personal details in your public PDF before uploading it.
 
-## API demo kaise dikhayein
+## Using the API Demo
 
-**API demo** section mein `FastAPI` search karke **Run request** dabayein. Shuruaati data mein 2 projects milenge. `Qdrant` par 1 aur `NoMatchingSkill` par 0 results milenge. **Show all projects** se poori published list dikhegi. **Open JSON** se browser mein raw response dekh sakte hain.
+In the **API demo** section, search for `FastAPI`, then select **Run request**. The starter data contains two matching projects. Searching for `Qdrant` returns one result, while `NoMatchingSkill` returns zero. Use **Show all projects** to display the complete published list. Use **Open JSON** to view the raw response in the browser.
 
 - [All published projects](http://127.0.0.1:8000/api/projects/)
 - [Search for FastAPI](http://127.0.0.1:8000/api/projects/?q=FastAPI)
 
-Search title, summary aur technologies ko check karta hai. Query maximum 80 characters ki hai. Draft projects, email addresses aur contact messages is API mein nahi aate.
+Search checks the title, summary, and technologies. The query is limited to 80 characters. Draft projects, email addresses, and contact messages are not included in this API.
 
-## Contact form aur email
+## Contact Form and Email
 
-Default setup mein message **Contact messages** mein save hota hai. Actual notification ke liye apne SMTP provider ki details use karein.
+By default, messages are saved under **Contact messages**. Use your SMTP provider's details to enable actual notifications.
 
-1. Project folder mein `.env.example` ki copy banakar uska naam `.env` rakhein.
-2. `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` aur `DEFAULT_FROM_EMAIL` provider ke according fill karein. Provider se mile SMTP credentials use karein. Receiver `CONTACT_TO` mein hai. Sender provider par authorized hona chahiye.
-3. STARTTLS ke liye aam taur par port 587, `EMAIL_USE_TLS=1` aur `EMAIL_USE_SSL=0` use hote hain. Agar provider implicit TLS maangta hai toh uske port ke saath TLS ko 0 aur SSL ko 1 karein.
-4. Server restart karein. Apne address se ek test enquiry bhejein. Admin mein **Email accepted** ka matlab SMTP backend ne notification accept kiya. Inbox delivery alag se check karein.
-5. Agar **Saved only** ya **Delivery failed** dikhe, settings verify karein. Message select karke **Retry unsent notifications** action chala sakte hain. Notification ka Reply-To visitor ka validated email hai.
+1. Copy `.env.example` in the project folder and rename the copy to `.env`.
+2. Fill in `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, and `DEFAULT_FROM_EMAIL` according to your provider. Use the SMTP credentials supplied by the provider. The receiving address is configured with `CONTACT_TO`, and the sender must be authorized by the provider.
+3. For STARTTLS, the usual settings are port 587, `EMAIL_USE_TLS=1`, and `EMAIL_USE_SSL=0`. If the provider requires implicit TLS, use its port with `EMAIL_USE_TLS=0` and `EMAIL_USE_SSL=1`.
+4. Restart the server and send a test inquiry from your own address. In the admin panel, **Email accepted** means that the SMTP backend accepted the notification. Check inbox delivery separately.
+5. If **Saved only** or **Delivery failed** is shown, verify the settings. Select the message and run the **Retry unsent notifications** action. The notification's Reply-To address is the visitor's validated email address.
 
-Credentials, private PDFs, SQLite database aur development key ko GitHub par upload na karein. Form mein CSRF validation, ek hidden spam field aur har IP ke liye har 10 minute mein 5 accepted submissions ki local limit hai. Multiple workers ya proxy ke saath production mein gateway par bhi per-client limits configure karein. Local cache har process ka alag hota hai.
+Do not upload credentials, private PDFs, the SQLite database, or the development key to GitHub. The form uses CSRF validation, one hidden spam field, and a local limit of five accepted submissions per IP address every 10 minutes. Configure per-client limits at the gateway in production when using multiple workers or proxies. The local cache is separate for each process.
 
-## Offline preview
+## Offline Preview
 
-`Portfolio_Preview.html` ko seedha Chrome mein open kar sakte hain. Theme, projects, articles, sample search aur printable résumé offline kaam karte hain. Contact button email draft kholta hai. Live API, admin login, uploaded PDF aur message storage Django app mein milte hain.
+Open `Portfolio_Preview.html` directly in Chrome. The theme, projects, articles, sample search, and printable résumé work offline. The Contact button opens an email draft. The live API, admin login, uploaded PDFs, and message storage are provided by the Django application.
 
-Offline preview ek snapshot hai. Admin mein edits ke baad naya snapshot banane ke liye project folder mein ye command chalayein. Ye existing preview ko replace karegi.
+The offline preview is a snapshot. After editing content in the admin panel, run the following command from the project folder to create a new snapshot. It replaces the existing preview.
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py export_preview
 ```
 
-Uploaded certificate PDFs aur images live site par `/media/` se serve hote hain. Offline preview banate waqt published certificate files HTML mein embed hote hain. Production hosting par `MEDIA_ROOT` ko persistent storage par rakhein aur `MEDIA_URL` ko serve karne ke liye web server ya storage configure karein; embedded PDFs ke liye media response par `X-Frame-Options: SAMEORIGIN` allow karein.
+Uploaded certificate PDFs and images are served from `/media/` on the live site. When creating the offline preview, published certificate files are embedded in the HTML. In production, place `MEDIA_ROOT` on persistent storage and configure a web server or storage service to serve `MEDIA_URL`. For embedded PDFs, allow `X-Frame-Options: SAMEORIGIN` on media responses.
 
-## Commands aur troubleshooting
+## Commands and Troubleshooting
 
-Agar 8000 port busy hai toh launcher ko Ctrl+C se band karke ye command chalayein. Browser URL mein bhi 8001 use karein.
+If port 8000 is busy, stop the launcher with Ctrl+C and run this command. Also use port 8001 in the browser URL.
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8001
 ```
 
-Password reset ke liye apna actual username use karein.
+Use your actual username to reset the password.
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py changepassword YOUR_USERNAME
 ```
 
-Agar aap manual setup prefer karte hain toh project folder se ye commands chala sakte hain.
+If you prefer manual setup, run these commands from the project folder.
 
 ```powershell
 py -3 -m venv .venv
@@ -81,19 +81,19 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
-Tests run karne ke liye `.\.venv\Scripts\python.exe manage.py test` use karein. Tests isolated database aur in-memory email backend use karte hain.
+Run tests with `.\.venv\Scripts\python.exe manage.py test`. Tests use an isolated database and an in-memory email backend.
 
-## Public hosting
+## Public Hosting
 
-Local address aapke computer par chalta hai. Full version ko Python WSGI hosting, persistent database aur HTTPS chahiye. Static hosting par offline HTML preview share kar sakte hain. Usmein Django Admin aur server-side features nahi chalenge.
+The local address runs on your computer. The full version requires Python WSGI hosting, a persistent database, and HTTPS. You can share the offline HTML preview through static hosting, but it will not include Django Admin or server-side features.
 
-Public karne se pehle apni profile photo, email, project descriptions, articles aur verification link review karein. Company ka private code, logs aur customer records public na karein. Is project mein local demo ke liye SQLite hai. Production mein PostgreSQL ke liye `production.txt` install karein, aur `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_SSLMODE` configure karein. Naye database par migration se starter content aata hai. Local changes aur admin accounts apne aap transfer nahi hote.
+Before publishing, review your profile photo, email address, project descriptions, articles, and verification links. Do not make company private code, logs, or customer records public. This project uses SQLite for the local demo. For PostgreSQL in production, install `production.txt` and configure `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT`, and `POSTGRES_SSLMODE`. Running migrations on a new database creates starter content. Local changes and admin accounts are not transferred automatically.
 
-Apne host ke environment mein `DEBUG=0`, unique long random `SECRET_KEY`, exact hostname wala `ALLOWED_HOSTS` aur zaroorat ho toh HTTPS origin wala `CSRF_TRUSTED_ORIGINS` set karein. `TRUST_HTTPS_PROXY=1` sirf tab use karein jab trusted proxy incoming forwarding header ko remove karke khud HTTPS value set karta ho. Static assets WhiteNoise serve karta hai. Database ka regular backup rakhein aur outdated contact messages delete karein.
+In your host environment, set `DEBUG=0`, a unique long random `SECRET_KEY`, `ALLOWED_HOSTS` with the exact hostname, and, where required, `CSRF_TRUSTED_ORIGINS` with the HTTPS origin. Use `TRUST_HTTPS_PROXY=1` only when a trusted proxy removes the incoming forwarding header and sets the HTTPS value itself. WhiteNoise serves static assets. Maintain regular database backups and delete outdated contact messages.
 
-Django ke deployment check mein subdomains aur preload ke liye HSTS warnings W005 aur W021 aa sakti hain. Ye options default mein band hain. Apne domain aur sabhi subdomains ki HTTPS support verify karke hi in settings par decision lein.
+Django deployment checks may report HSTS warnings W005 and W021 for subdomains and preloading. These options are disabled by default. Verify HTTPS support for your domain and all subdomains before enabling these settings.
 
-Linux host par build aur release ke liye ye commands chalayein.
+Run these commands for the build and release process on a Linux host.
 
 ```bash
 python -m pip install -r production.txt
@@ -102,19 +102,19 @@ python manage.py migrate --noinput
 python manage.py check --deploy
 ```
 
-Server console par ek baar `python manage.py createsuperuser` chalayein. App ko start karne ke liye Gunicorn use kar sakte hain.
+Run `python manage.py createsuperuser` once from the server console. You can use Gunicorn to start the application.
 
 ```bash
 gunicorn config.wsgi:application --bind "0.0.0.0:${PORT:-8000}"
 ```
 
-[Django deployment guide](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/) aur [email configuration](https://docs.djangoproject.com/en/5.2/topics/email/) host setup ke waqt useful rahenge.
+[The Django deployment guide](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/) and [email configuration documentation](https://docs.djangoproject.com/en/5.2/topics/email/) are useful while configuring the host.
 
-## Code map
+## Code Map
 
-- `config/settings.py` mein database, email aur environment settings hain.
-- `showcase/models.py`, `admin.py` aur `forms.py` content management aur validation handle karte hain.
-- `showcase/views.py` mein home page, API, PDF aur contact endpoints hain.
-- `showcase/templates/showcase/` mein portfolio ka HTML aur built-in résumé hai.
-- `showcase/static/showcase/` mein photo, CSS aur JavaScript hain.
-- `showcase/migrations/0002_portfolio_content.py` mein starter projects, articles aur certificates hain. Data update karne ke liye admin use karein.
+- `config/settings.py` contains database, email, and environment settings.
+- `showcase/models.py`, `admin.py`, and `forms.py` handle content management and validation.
+- `showcase/views.py` contains the home page, API, PDF, and contact endpoints.
+- `showcase/templates/showcase/` contains the portfolio HTML and built-in résumé.
+- `showcase/static/showcase/` contains the photo, CSS, and JavaScript.
+- `showcase/migrations/0002_portfolio_content.py` contains starter projects, articles, and certificates. Use the admin panel to update the data.
