@@ -1,4 +1,4 @@
-{% if not offline %}
+{% if not offline and request.user.is_active and request.user.is_staff %}
 {% load edit_sections %}
 {% edit_sections as sections %}
 <style>

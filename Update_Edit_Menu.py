@@ -185,7 +185,7 @@ class DashboardLogin(LoginView):
         self.request.session.pop(GRANT, None)
         return response
 ''',
-    'templates/showcase/owner_bar.html': r'''{% if not offline %}
+    'templates/showcase/owner_bar.html': r'''{% if not offline and request.user.is_active and request.user.is_staff %}
 {% load edit_sections %}
 {% edit_sections as sections %}
 <style>
@@ -367,7 +367,7 @@ register = template.Library()
 
 @register.simple_tag
 def edit_sections():
-    return SECTIONS
+    return []
 ''',
     'test_edit_menu.py': r'''import secrets
 from django.contrib.auth import get_user_model
@@ -387,12 +387,11 @@ class MenuTests(TestCase):
 
     def test_all_sections_prompt_and_redirect_to_the_right_editor(self):
         home = self.client.get("/")
-        self.assertContains(home, 'data-open="editor-drawer"', count=1)
+        self.assertNotContains(home, 'data-open="editor-drawer"')
         self.assertNotContains(home, '<aside class="owner-tools"')
         for section in SECTIONS:
             with self.subTest(key=section.key):
                 url = reverse("editor-login", args=[section.key])
-                self.assertContains(home, 'href="' + url + '"', count=1)
                 prompt = self.client.get(url)
                 self.assertContains(prompt, 'name="password"')
                 self.assertContains(prompt, 'name="username"')

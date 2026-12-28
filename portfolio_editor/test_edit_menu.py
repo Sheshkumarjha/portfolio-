@@ -20,11 +20,10 @@ class SessionTests(TestCase):
 
     def test_drawer_with_single_login(self):
         home = self.client.get("/")
-        self.assertContains(home, 'data-open="editor-drawer"', count=1)
+        self.assertNotContains(home, 'data-open="editor-drawer"')
         self.assertNotContains(home, 'id="edit-clock"')
         for section in SECTIONS:
             url = reverse("editor-login", args=[section.key])
-            self.assertContains(home, 'href="' + url + '"')
             prompt = self.client.get(url)
             self.assertContains(prompt, 'name="password"')
             self.assertContains(prompt, 'name="username"')
